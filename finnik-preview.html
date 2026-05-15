@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Finnik Zakelijk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --teal:       #2BBBA3;
+      --teal-bg:    #d5e4df;
+      --teal-dim:   rgba(43,187,163,.18);
+      --yellow:     #FFD700;
+      --yellow-acc: #F5C518;
+      --blue-nl:    #003399;
+      --white:      #ffffff;
+      --text:       #1a1a1a;
+      --muted:      #8a8a9a;
+      --border:     #ebebeb;
+      --input-bg:   #bec9e8;
+      --r:          20px;
+      --font:       'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: #adbfba;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* ── SHELL ── */
+    .app {
+      width: min(390px, 100vw);
+      min-height: 100svh;
+      background: var(--teal-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      padding: 52px 24px 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .logo-word {
+      font-size: 78px;
+      font-weight: 900;
+      color: var(--teal);
+      letter-spacing: -4px;
+      line-height: .95;
+      display: block;
+      position: relative;
+      user-select: none;
+    }
+    /* yellow square replaces dot of second 'i' */
+    .logo-word .yi {
+      position: relative;
+      display: inline-block;
+    }
+    .logo-word .yi::before {
+      content: '';
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 13px;
+      background: var(--yellow-acc);
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    .logo-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 5px;
+    }
+    .lbl-zakelijk { font-size: 20px; font-weight: 900; color: #1d1d1d; }
+    .lbl-powered  { font-size: 12px; color: #666; display: flex; align-items: center; gap: 5px; }
+    .vwe-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #1a3a8f;
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap { padding: 0 20px 14px; flex-shrink: 0; }
+
+    .mode-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 11px 0;
+      border-radius: 30px;
+      border: 2px solid var(--teal);
+      background: transparent;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 800;
+      color: #555;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mode-btn.on { background: var(--teal-dim); color: #1d1d1d; }
+    .chk { color: var(--teal); font-size: 16px; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border-radius: 14px;
+      padding: 0 16px;
+      gap: 10px;
+    }
+    .plate-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 25px;
+      font-weight: 900;
+      color: #3a3a60;
+      padding: 13px 0;
+      letter-spacing: 3px;
+      outline: none;
+      text-transform: uppercase;
+      caret-color: var(--teal);
+    }
+    .plate-input::placeholder { color: #8d9fc4; letter-spacing: 3px; }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      padding: 4px 16px 90px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .card-title { font-size: 23px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab {
+      padding-bottom: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+    }
+    .tab.on { color: var(--teal); border-bottom-color: var(--teal); }
+
+    /* ── HISTORY LIST ── */
+    .hist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity .12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hist-item:last-child { border-bottom: none; }
+    .hist-item:active { opacity: .65; }
+
+    .car-thumb {
+      width: 104px;
+      height: 68px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #e8e8e8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hist-meta { flex: 1; min-width: 0; }
+    .hist-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hist-time { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── NL PLATE ── */
+    .nl-plate {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1.5px solid #b8960c;
+      margin-bottom: 3px;
+      flex-shrink: 0;
+    }
+    .pl-eu {
+      background: var(--blue-nl);
+      width: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      gap: 1px;
+    }
+    .pl-stars { font-size: 5px; color: var(--yellow); letter-spacing: -1px; line-height: 1; }
+    .pl-nl    { font-size: 9px; font-weight: 900; color: #fff; line-height: 1; }
+    .pl-num {
+      background: var(--yellow);
+      padding: 3px 9px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #000;
+      font-family: 'Courier New', monospace;
+      letter-spacing: .5px;
+    }
+    /* large variant */
+    .nl-plate.lg .pl-eu  { width: 28px; }
+    .nl-plate.lg .pl-stars { font-size: 6px; }
+    .nl-plate.lg .pl-nl  { font-size: 10px; }
+    .nl-plate.lg .pl-num { font-size: 22px; padding: 5px 12px; letter-spacing: 1px; }
+
+    /* ── RESULT VIEW ── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal);
+      cursor: pointer;
+      margin-bottom: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .back-btn:active { opacity: .65; }
+
+    .result-hero {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .result-img {
+      width: 130px;
+      height: 86px;
+      border-radius: 12px;
+      background: #eaeaea;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .result-info { flex: 1; }
+    .result-brand {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .spec-cell {
+      background: #f5f6f8;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .spec-cell.wide { grid-column: span 2; }
+    .spec-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .spec-val { font-size: 15px; font-weight: 800; color: var(--text); }
+    .spec-val.ok   { color: #18aa52; }
+    .spec-val.warn { color: #e67e22; }
+    .spec-val.bad  { color: #e02020; }
+
+    /* ── STATES ── */
+    .loading-box {
+      text-align: center;
+      padding: 52px 20px;
+    }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3.5px solid #ddd;
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-box p { color: var(--muted); font-size: 15px; font-weight: 700; }
+
+    .err-box {
+      background: #fff2f2;
+      border: 1.5px solid #ffcccc;
+      border-radius: 14px;
+      padding: 18px;
+      color: #c00;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(390px, 100vw);
+      background: #fff;
+      border-top: 1px solid #e4e4e4;
+      display: flex;
+      padding: 6px 0 20px;
+      z-index: 10;
+    }
+    .nav-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-icon {
+      width: 50px; height: 50px;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+    }
+    .nav-icon.on { background: var(--yellow-acc); }
+    .nav-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .nav-tab.on .nav-lbl { color: var(--text); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="logo-word">finn<span class="yi">i</span>k</span>
+    <div class="logo-sub">
+      <span class="lbl-zakelijk">Zakelijk</span>
+      <span class="lbl-powered">
+        Powered by
+        <span class="vwe-icon">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none">
+            <polygon points="9,1 17,5 17,13 9,17 1,13 1,5" fill="#1a3a8f"/>
+            <text x="9" y="13.5" text-anchor="middle" fill="#fff" font-size="8" font-weight="900" font-family="sans-serif">V</text>
+          </svg>
+          VWE
+        </span>
+      </span>
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <div class="mode-row">
+      <button class="mode-btn on" id="btn-nl" onclick="setMode('nl')">
+        <span class="chk">✓</span> NL
+      </button>
+      <button class="mode-btn" id="btn-intl" onclick="setMode('intl')">
+        🌐 Intl.
+      </button>
+    </div>
+    <div class="search-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="#6a7baa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input class="plate-input" id="plate-input"
+             type="text" placeholder="XX-123-X"
+             maxlength="9"
+             autocomplete="off" autocorrect="off"
+             autocapitalize="characters" spellcheck="false"
+             oninput="onInput(this)"
+             onkeydown="onKey(event)">
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="main" id="main"></main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-tab on">
+      <div class="nav-icon on">🏢</div>
+      <span class="nav-lbl">Zakelijk</span>
+    </div>
+    <div class="nav-tab">
+      <div class="nav-icon">🏪</div>
+      <span class="nav-lbl">Automarkt</span>
+    </div>
+    <div class="nav-tab">
+      <div class="nav-icon">👤</div>
+      <span class="nav-lbl">Mijn Finnik</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+/* ─── DEMO SEED (shown on first visit before any real lookups) ─── */
+const DEMO = [
+  { plate:'3XZV73', merk:'Opel',       model:'Corsa',             kleur:'Zilver', jaar:'2012', apk:'20260315', brandstof:'Benzine', gewicht:'1.050 kg', vermogen:'55 kW',  catalogus:'—', ts: Date.now()-2*864e5 },
+  { plate:'JKZ87J', merk:'Land Rover', model:'Range Rover Sport', kleur:'Rood',   jaar:'2018', apk:'20251201', brandstof:'Diesel',  gewicht:'2.250 kg', vermogen:'183 kW', catalogus:'—', ts: Date.now()-3*864e5 },
+  { plate:'95MNLJ', merk:'BMW',        model:'All-Road',          kleur:'Zwart',  jaar:'2019', apk:'20260601', brandstof:'Benzine', gewicht:'1.890 kg', vermogen:'185 kW', catalogus:'—', ts: Date.now()-4*864e5 },
+];
+
+/* ─── HISTORY ─── */
+function getHistory() {
+  try {
+    const raw = localStorage.getItem('finnik_h');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function saveHistory(list) {
+  localStorage.setItem('finnik_h', JSON.stringify(list.slice(0,15)));
+}
+function pushHistory(v) {
+  const h = (getHistory() || []).filter(x => x.plate !== v.plate);
+  h.unshift(v);
+  saveHistory(h);
+}
+
+/* ─── MODE ─── */
+let mode = 'nl';
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-nl').className   = 'mode-btn' + (m==='nl'   ? ' on' : '');
+  document.getElementById('btn-intl').className = 'mode-btn' + (m==='intl' ? ' on' : '');
+  goHome();
+}
+
+/* ─── INPUT ─── */
+let debounce;
+function onInput(el) {
+  const raw = el.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,6);
+  el.value = fmt(raw);
+  clearTimeout(debounce);
+  if (raw.length === 6) debounce = setTimeout(() => lookup(raw), 350);
+  else if (raw.length === 0) renderHome();
+}
+function onKey(e) {
+  if (e.key !== 'Enter') return;
+  const raw = document.getElementById('plate-input').value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase();
+  if (raw.length >= 4) lookup(raw);
+}
+/* XX-XX-XX grouping (most NL plates are 3×2 chars) */
+function fmt(raw) {
+  if (raw.length <= 2) return raw;
+  if (raw.length <= 4) return raw.slice(0,2)+'-'+raw.slice(2);
+  return raw.slice(0,2)+'-'+raw.slice(2,4)+'-'+raw.slice(4);
+}
+
+/* ─── LOOKUP ─── */
+async function lookup(plate) {
+  if (mode !== 'nl') { renderErr('Internationale kentekens worden binnenkort ondersteund.'); return; }
+  renderLoading(plate);
+  try {
+    const [vd, fd] = await Promise.all([
+      fetch(`https://opendata.rdw.nl/resource/m9d7-ebf2.json?kenteken=${plate}`).then(r=>r.json()),
+      fetch(`https://opendata.rdw.nl/resource/8ys7-d773.json?kenteken=${plate}`).then(r=>r.json()),
+    ]);
+    if (!vd.length) { renderErr(`Kenteken <strong>${fmt(plate)}</strong> niet gevonden in het RDW-register.`); return; }
+    const v = vd[0], f = fd[0]||{};
+    const vehicle = {
+      plate,
+      merk:      cap(v.merk||'Onbekend'),
+      model:     cap(v.handelsbenaming||''),
+      kleur:     cap(v.eerste_kleur||'—'),
+      jaar:      year(v.datum_eerste_toelating),
+      apk:       v.apk_vervaldatum||'',
+      brandstof: cap(f.brandstof_omschrijving||v.brandstof_omschrijving||'—'),
+      gewicht:   v.massa_rijklaar ? num(v.massa_rijklaar)+' kg' : '—',
+      vermogen:  f.nettomaximumvermogen ? Math.round(f.nettomaximumvermogen)+' kW' : '—',
+      catalogus: v.catalogusprijs ? '€ '+num(v.catalogusprijs) : '—',
+      ts:        Date.now(),
+    };
+    pushHistory(vehicle);
+    renderResult(vehicle);
+  } catch {
+    renderErr('Kon geen verbinding maken. Controleer je internetverbinding en probeer opnieuw.');
+  }
+}
+
+/* ─── RENDER HOME ─── */
+function renderHome() {
+  const hist = getHistory() || DEMO;
+  const nl   = hist; // all NL for now
+  document.getElementById('main').innerHTML = `
+    <div class="card">
+      <div class="card-title">Geschiedenis</div>
+      <div class="tabs">
+        <div class="tab on">🏁 Nederland</div>
+        <div class="tab" style="opacity:.45">🌐 Internationaal</div>
+      </div>
+      ${nl.length === 0 ? `<div class="empty-box">🚗<br><br>Nog geen zoekopdrachten.<br>Voer een kenteken in om te beginnen.</div>`
+        : nl.map(v=>`
+          <div class="hist-item" onclick="fromHistory('${v.plate}')">
+            ${carThumb()}
+            <div class="hist-meta">
+              <div class="hist-name">${brandIcon(v.merk)} ${v.merk} &ndash; ${v.model}</div>
+              ${plate(v.plate)}
+              <div class="hist-time">${ago(v.ts)}</div>
+            </div>
+          </div>`).join('')}
+    </div>`;
+}
+
+/* ─── RENDER LOADING ─── */
+function renderLoading(p) {
+  document.getElementById('main').innerHTML = `
+    <div class="card">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <p>${plate(p)}<br><br>Wordt opgezocht via RDW&hellip;</p>
+      </div>
+    </div>`;
+}
+
+/* ─── RENDER RESULT ─── */
+function renderResult(v) {
+  const apk = apkInfo(v.apk);
+  document.getElementById('main').innerHTML = `
+    <div class="back-btn" onclick="goHome()">&#8592; Terug</div>
+    <div class="card">
+      <div class="result-hero">
+        ${carThumb(130,86,'result-img')}
+        <div class="result-info">
+          <div class="result-brand">${v.merk}<br>${v.model}</div>
+          ${plate(v.plate, true)}
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-label">APK vervaldatum</div>
+          <div class="spec-val ${apk.cls}">${apk.text}</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Bouwjaar</div>
+          <div class="spec-val">${v.jaar}</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Kleur</div>
+          <div class="spec-val">${v.kleur}</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Brandstof</div>
+          <div class="spec-val">${v.brandstof}</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Gewicht (rijklaar)</div>
+          <div class="spec-val">${v.gewicht}</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Vermogen</div>
+          <div class="spec-val">${v.vermogen}</div>
+        </div>
+        <div class="spec-cell wide">
+          <div class="spec-label">Catalogusprijs</div>
+          <div class="spec-val">${v.catalogus}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ─── RENDER ERROR ─── */
+function renderErr(msg) {
+  document.getElementById('main').innerHTML = `
+    <div class="back-btn" onclick="goHome()">&#8592; Terug</div>
+    <div class="err-box">${msg}</div>`;
+}
+
+/* ─── HELPERS ─── */
+function goHome() {
+  document.getElementById('plate-input').value = '';
+  renderHome();
+}
+function fromHistory(p) {
+  document.getElementById('plate-input').value = fmt(p);
+  lookup(p);
+}
+
+function plate(p, lg=false) {
+  return `<div class="nl-plate${lg?' lg':''}">
+    <div class="pl-eu">
+      <span class="pl-stars">&#9733;&#9733;&#9733;</span>
+      <span class="pl-nl">NL</span>
+    </div>
+    <div class="pl-num">${fmt(p)}</div>
+  </div>`;
+}
+
+function carThumb(w=104, h=68, cls='car-thumb') {
+  return `<div class="${cls}" style="width:${w}px;height:${h}px">
+    <svg viewBox="0 0 110 65" width="${w*0.9}" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="34" width="100" height="22" rx="6" fill="#ccc"/>
+      <path d="M15 34 L26 16 L84 16 L95 34Z" fill="#bbb"/>
+      <rect x="28" y="18" width="18" height="12" rx="2" fill="#d8eaff"/>
+      <rect x="64" y="18" width="18" height="12" rx="2" fill="#d8eaff"/>
+      <circle cx="27" cy="56" r="9" fill="#999"/>
+      <circle cx="27" cy="56" r="4.5" fill="#ddd"/>
+      <circle cx="83" cy="56" r="9" fill="#999"/>
+      <circle cx="83" cy="56" r="4.5" fill="#ddd"/>
+      <rect x="2"  y="35" width="11" height="7" rx="2" fill="#ffd54f" opacity=".9"/>
+      <rect x="97" y="35" width="11" height="7" rx="2" fill="#ef9a9a" opacity=".8"/>
+    </svg>
+  </div>`;
+}
+
+function brandIcon(merk) {
+  const m = (merk||'').toLowerCase();
+  const icons = {
+    opel:'⊝', volkswagen:'⊕', bmw:'◎', mercedes:'⊛',
+    audi:'◈', toyota:'⊗', ford:'⊞', renault:'◇',
+    peugeot:'◉', 'land rover':'◎', volvo:'⊙', skoda:'◈',
+    seat:'⊠', nissan:'⊕', hyundai:'⊙', kia:'◉',
+    fiat:'⊗', citroen:'◇', honda:'⊛', mazda:'⊝',
+  };
+  return `<span style="opacity:.55;font-size:15px">${icons[m]||'◦'}</span>`;
+}
+
+function cap(s) {
+  if (!s) return '';
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
+function num(n) {
+  return parseInt(n).toLocaleString('nl-NL');
+}
+
+function year(d) {
+  if (!d) return '—';
+  return String(d).replace(/-/g,'').slice(0,4) || '—';
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const s = String(d).replace(/-/g,'');
+  if (s.length !== 8) return d;
+  return `${s.slice(6,8)}-${s.slice(4,6)}-${s.slice(0,4)}`;
+}
+
+function apkInfo(d) {
+  if (!d) return { text:'—', cls:'' };
+  const s = String(d).replace(/-/g,'');
+  if (s.length !== 8) return { text:d, cls:'' };
+  const exp = new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8));
+  const days = Math.floor((exp - new Date()) / 864e5);
+  const label = fmtDate(d);
+  if (days < 0)  return { text:`Verlopen · ${label}`, cls:'bad'  };
+  if (days < 45) return { text:`${label} · nog ${days}d`, cls:'warn' };
+  return { text: label, cls:'ok' };
+}
+
+function ago(ts) {
+  const d = Math.floor((Date.now()-ts)/864e5);
+  if (d === 0) return 'Vandaag';
+  if (d === 1) return 'Gisteren';
+  return `${d} dagen geleden`;
+}
+
+/* ─── INIT ─── */
+renderHome();
+</script>
+</body>
+</html>
