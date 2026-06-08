@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "team": "Data Science",
+    "members": ["Alon Shilo", "Kaspar Pollet", "Mark Kokkelink"],
+    "periode": "september 2025 – juni 2026",
+    "last_updated": "juni 2026"
+  },
+  "status_definitions": {
+    "kritiek": "Directe actie vereist, risico op impact",
+    "aandacht": "Open issue, eigenaar bekend, nog geen oplossing",
+    "in-uitvoering": "Actief mee bezig",
+    "afgerond": "Opgeleverd en live",
+    "on-hold": "Bewuste keuze om te wachten",
+    "terugkerend": "Structureel/periodiek issue"
+  },
+  "trajecten": [
+    {
+      "id": 1,
+      "titel": "Asking Price — schaalbaarheid & CPU-crisis",
+      "status": "kritiek",
+      "eigenaren": ["Kaspar", "Alex"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "kritiek", "tekst": "Spike van ±4k naar ±600k requests. CPU op 130–140%, crashrisico bij volle load."},
+        {"status": "kritiek", "tekst": "Oorzaak: waarde-range gewijzigd (eigen data i.p.v. externe bron) zonder impactinschatting vooraf."},
+        {"status": "in-uitvoering", "tekst": "Tijdelijke oplossing: extra instance + memory. Autoscaling werkt nog niet stabiel."},
+        {"status": "open", "tekst": "Structurele oplossing nog te bepalen: batch/precompute vs live API."}
+      ],
+      "acties": [
+        {"tekst": "Schaalstrategie bepalen (instances/autoscaling)", "eigenaar": "Kaspar/Alex", "deadline": null}
+      ]
+    },
+    {
+      "id": 2,
+      "titel": "Asking Price — modelkwaliteit NL",
+      "status": "aandacht",
+      "eigenaren": ["Alon"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "aandacht", "tekst": "Feedback dat NL model te hoge voorspellingen geeft."},
+        {"status": "in-uitvoering", "tekst": "Analyse door Alon gepland voor volgende update."},
+        {"status": "afgerond", "tekst": "Full dataset live; trainen en scoren draaien."},
+        {"status": "afgerond", "tekst": "Batch scoring NL uitgezet (besluit Marcel/Huib)."},
+        {"status": "in-uitvoering", "tekst": "Asking price Xray: script klaar, openstaande vragen nog uit te zetten bij Xray (KM-stand, foutcodes, frequentie, lege kentekens)."}
+      ],
+      "acties": [
+        {"tekst": "Analyse te hoge prijsvoorspellingen NL model", "eigenaar": "Alon", "deadline": "volgende update"},
+        {"tekst": "Openstaande vragen Xray beantwoorden", "eigenaar": "Alon/Mark", "deadline": null}
+      ]
+    },
+    {
+      "id": 3,
+      "titel": "Concurrentie-data (API vs Occasion Manager)",
+      "status": "aandacht",
+      "eigenaren": ["Jelle", "Kaspar", "Alex", "Cor"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "aandacht", "tekst": "Weinig/onjuiste vergelijkbare advertenties door verschil tussen API en Occasion Manager."},
+        {"status": "in-uitvoering", "tekst": "Nieuwe scraper-architectuur maakt oplossing mogelijk; business requirements ontbreken nog."},
+        {"status": "kritiek", "tekst": "Wordt kritiek issue voor Finnik Zakelijk en taxatie."}
+      ],
+      "acties": [
+        {"tekst": "Business requirements concurrentie bepalen", "eigenaar": "Jelle/Yvonne", "deadline": null},
+        {"tekst": "Architectuurgesprek concurrentie-aanpak", "eigenaar": "Jelle/Kaspar/Alex/Cor", "deadline": null}
+      ]
+    },
+    {
+      "id": 4,
+      "titel": "Azure ML — CICD pipeline & productie",
+      "status": "in-uitvoering",
+      "eigenaren": ["Alon", "Joeri"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "Pipeline gebouwd en werkend. Jobs starten automatisch via Azure DevOps."},
+        {"status": "afgerond", "tekst": "4 workspaces ingericht: test, acceptatie, productie, sandbox."},
+        {"status": "in-uitvoering", "tekst": "Productieomgeving nog op te zetten en te testen."},
+        {"status": "aandacht", "tekst": "Scheduling-crash (CPU-klasse) nog open; logging aangemaakt."}
+      ],
+      "acties": [
+        {"tekst": "Azure productie opzetten en testen", "eigenaar": "Joeri/Alon", "deadline": null}
+      ]
+    },
+    {
+      "id": 5,
+      "titel": "CO2 model",
+      "status": "in-uitvoering",
+      "eigenaren": ["Alon"],
+      "laatste_update": "mei 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "Model draait op Azure; kosten consistent en goedkoop."},
+        {"status": "afgerond", "tekst": "Outlier-analyse gedaan (1,7% van de auto's). Hybrides blijven lastig."},
+        {"status": "in-uitvoering", "tekst": "Testen met productiedata nog open."},
+        {"status": "in-uitvoering", "tekst": "DevOps pipeline voor automatisch trainen nog te bouwen."}
+      ],
+      "acties": []
+    },
+    {
+      "id": 6,
+      "titel": "Scraper architectuur — presentatielagen",
+      "status": "in-uitvoering",
+      "eigenaren": ["Kaspar"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "Odometer, prijs en advertentie presentatielagen live op productie."},
+        {"status": "in-uitvoering", "tekst": "Optie presentatielaag: AI-opzet gemaakt door Cursor, nog niet gereviewed door team."},
+        {"status": "afgerond", "tekst": "TCO scrapers verplaatst naar scrape repo (VPN-issues opgelost)."},
+        {"status": "afgerond", "tekst": "NederlandMobiel werkt weer."},
+        {"status": "aandacht", "tekst": "AS24 herhaaldelijk geblokkeerd; nieuwe versie met Cursor gebouwd en sneller. Store procedure vertraagt nog."},
+        {"status": "aandacht", "tekst": "Marktnet nog geblokkeerd door Cloudflare; opnieuw proberen over ~1 maand."}
+      ],
+      "acties": [
+        {"tekst": "Optie presentatielaag reviewen", "eigenaar": "Kaspar/team", "deadline": null}
+      ]
+    },
+    {
+      "id": 7,
+      "titel": "Blob storage afbeeldingen",
+      "status": "in-uitvoering",
+      "eigenaren": ["Kaspar", "Alex"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "2M+ afbeeldingen in blob, omgezet naar WebP. Kosten ~€250/maand."},
+        {"status": "afgerond", "tekst": "1-op-1 koppeling advertentie/afbeelding doorgevoerd op O+T, klaar voor productie."},
+        {"status": "aandacht", "tekst": "Blob staat op private; Finnik kan er niet bij. Oplossing (key-based?) nog te bepalen."},
+        {"status": "in-uitvoering", "tekst": "Blob-URL's toevoegen aan Occasion Manager; daarna frontend aanpassen (Alex)."}
+      ],
+      "acties": [
+        {"tekst": "Afstemming Finnik–Alex–team over blob-toegang en wijzigingen", "eigenaar": "Jelle", "deadline": null},
+        {"tekst": "Blob-toegang Finnik oplossen", "eigenaar": "Kaspar/Alex", "deadline": null}
+      ]
+    },
+    {
+      "id": 8,
+      "titel": "Occasion Manager",
+      "status": "in-uitvoering",
+      "eigenaren": ["team"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "Statistieken op basis van gemapte modellen staan goed. Historietabel herladen."},
+        {"status": "afgerond", "tekst": "Internationale asking price: dubbele prijzen gefixed door Bahram."},
+        {"status": "in-uitvoering", "tekst": "Blob-URL's nog toe te voegen; daarna OM updaten en oude scrape-architectuur weg."}
+      ],
+      "acties": []
+    },
+    {
+      "id": 9,
+      "titel": "Monitoring — Application Insights",
+      "status": "in-uitvoering",
+      "eigenaren": ["Kaspar"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "afgerond", "tekst": "Monitoring ingericht via Application Insights. Licentie geregeld."},
+        {"status": "in-uitvoering", "tekst": "Nog niet actief in gebruik. Scraper dashboard bouwen zodra data goed staat."}
+      ],
+      "acties": []
+    },
+    {
+      "id": 10,
+      "titel": "Server stabiliteit & Python upgrade",
+      "status": "terugkerend",
+      "eigenaren": ["team", "Cor"],
+      "laatste_update": "juni 2026",
+      "items": [
+        {"status": "terugkerend", "tekst": "Job10 crasht periodiek door memory-opbouw. Herstart lost het op; verdwijnt bij Azure-migratie."},
+        {"status": "in-uitvoering", "tekst": "3Q server update gepland. Linked-server migratie 3T→4T lopend (Cor)."},
+        {"status": "on-hold", "tekst": "Python upgrade bewust uitgesteld tot Azure-migratie verder is. Risico's bij upgrade zijn reëel; alle scrapers moeten worden getest."}
+      ],
+      "acties": []
+    }
+  ]
+}
